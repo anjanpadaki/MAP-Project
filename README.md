@@ -84,7 +84,7 @@ Every row is one recorded run (warm-up runs are never written):
 | `cluster`, `problem` | `C1` (set with `--cluster`), `P4` |
 | `platform` | `GPU-<device name>` or `CPU-<cpu model>` |
 | `implementation` | `cpu_seq_naive`, `cpu_seq_blocked`, `gpu_naive_b16`, `gpu_tiled_t8/16/32`, `gpu_coarse2x2_t16`, `gpu_coarse4x4_t16`, `cublas_sgemm` |
-| `dataset` | `uniform_m1_1_seed42`: A and B uniform in [-1, 1], fixed seeds |
+| `dataset` | `uniform_m1_1_seed42`: A and B uniform in [-1, 1], fixed seeds (exported to [`data/`](data/README.md) for N ≤ 512) |
 | `size` | N (matrices are N × N) |
 | `threads_or_ranks` | CPU: 1. GPU: threads per block (0 = chosen by cuBLAS) |
 | `run_id` | 1 … R |

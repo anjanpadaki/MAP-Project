@@ -1,6 +1,7 @@
 # P4 - CUDA GEMM and Cluster Integration
 #   make            build everything (needs nvcc + g++)
 #   make cpu        CPU-only targets (no CUDA needed)
+#   make dataset    export the input matrices to data/*.csv
 #   make ARCH=sm_75 override the GPU architecture if -arch=native is unsupported
 #   make NVML=1     also record GPU power draw (links libnvidia-ml)
 
@@ -25,10 +26,18 @@ all: cpu gpu
 cpu: $(BIN)/gemm_cpu $(BIN)/stream_cpu
 gpu: $(BIN)/gemm_gpu $(BIN)/gpu_stream
 
+# Exports the benchmark input matrices (A, B) to data/*.csv.
+dataset: $(BIN)/gen_dataset
+	mkdir -p data
+	$(BIN)/gen_dataset --dir data
+
 $(BIN):
 	mkdir -p $(BIN)
 
 $(BIN)/gemm_cpu: src/gemm_cpu.cpp src/common.h | $(BIN)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(BIN)/gen_dataset: src/gen_dataset.cpp src/common.h | $(BIN)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(BIN)/stream_cpu: src/stream_cpu.c | $(BIN)
@@ -49,4 +58,4 @@ flags:
 clean:
 	rm -rf $(BIN)
 
-.PHONY: all cpu gpu flags clean
+.PHONY: all cpu gpu dataset flags clean
