@@ -1,0 +1,2 @@
+cpu_model,cores,threads,ghz,simd,flops_per_cycle_per_core,peak_gflops_1core,peak_gflops_all
+"Intel(R) Xeon(R) CPU @ 2.00GHz",1,2,2.000,AVX-512,64,128.0,128.0

@@ -1,0 +1,2 @@
+device,compute_capability,sms,fp32_cores_per_sm,clock_mhz,peak_fp32_gflops,mem_clock_mhz,bus_width_bits,theoretical_bw_gbs,copy_best_gbs,copy_mean_gbs,copy_std_gbs,triad_best_gbs,triad_mean_gbs,triad_std_gbs,global_mem_gb,l2_cache_kb,smem_per_sm_kb,max_threads_per_sm
+Tesla_T4,7.5,40,64,1590,8140.8,5001,256,320.1,213.96,213.52,0.38,231.09,230.67,0.27,15.64,4096,64,1024
