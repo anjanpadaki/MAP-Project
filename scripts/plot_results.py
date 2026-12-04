@@ -541,7 +541,11 @@ def plot_final(merged):
         note("no merged CSV - run scripts/merge_results.py first")
         return
     m = merged.copy()
+    # One series per thread/rank count, so "best of category" picks the best configuration
+    # instead of averaging 1, 4, 9, 16 ranks together.
+    par = m["category"].isin(["CPU parallel", "MPI"])
     m["series"] = m["problem"] + " · " + m["implementation"]
+    m.loc[par, "series"] += " ×" + m.loc[par, "threads_or_ranks"].astype(int).astype(str)
     g = m.groupby(["category", "series", "size"]).agg(total=("total_ms", "mean"), total_std=("total_ms", "std"),
                                                       kernel=("kernel_ms", "mean"),
                                                       kernel_std=("kernel_ms", "std")).reset_index().fillna(0)
